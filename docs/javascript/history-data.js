@@ -6,6 +6,15 @@
       year: "2026年度",
       entries: [
         {
+          intro: "劇団ケッペキ2026年度冬公演",
+          title: "『<ruby>野獣降臨<rt>のけものきたりて</rt></ruby>』",
+          author: "作｜ 野田秀樹　演出｜ カサカイロハ",
+          date: "2026年12月11日（金）〜12月13日(日)",
+          place: "京都大学吉田寮食堂",
+          img: "../images/02.main_flyer/2026/fuyu/front.jpg",
+          imgAlt: "過去公演ビラ 2026 冬"
+        },
+        {
           intro: "時めぐりときめく夏公演",
           title: "『冬物語』(The Winter's Tale)",
           author: "作｜ シェイクスピア　演出｜ 谷山笑",
@@ -391,7 +400,7 @@
     yearBlock.entries.forEach(e => {
       const eclone = entryTpl.content.cloneNode(true);
       eclone.querySelector('.entry-intro').textContent = e.intro || '';
-      eclone.querySelector('.entry-title').textContent = e.title || '';
+      eclone.querySelector('.entry-title').innerHTML = e.title || '';
       const authorEl = eclone.querySelector('.entry-author');
       authorEl.innerHTML = e.author || '';
       eclone.querySelector('.entry-date').textContent = e.date || '';
