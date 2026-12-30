@@ -138,7 +138,7 @@
           author: "作・演出｜髙野皓太",
           date: "2024年12月6日（金）〜12月8日(日)",
           place: "THEATRE E9 KYOTO",
-          img: "../images/02.main_flyer/2024/winter/kaki.png",
+          img: "../images/02.main_flyer/2024/winter/kaki.jpg",
           imgAlt: "柿人 ビラ"
         },
         {
@@ -176,7 +176,7 @@
           author: "作・演出｜柳澤祐太",
           date: "2024年 9月9日(月) ～ 14日(土)",
           place: "養正児童公園＜希望の広場＞　野外特設舞台",
-          img: "../images/02.main_flyer/2024/engekisai/chika.png",
+          img: "../images/02.main_flyer/2024/engekisai/chika.jpg",
           imgAlt: "近づいている ビラ"
         },
         {
@@ -255,7 +255,7 @@
 `,
           date: "2023年 9月30日(土), 10月1日(日)",
           place: "京都大学学生集会所地下2階 舞踏・民舞共用ホール",
-          img: "../images/02.main_flyer/2023/carpediem/rent.png",
+          img: "../images/02.main_flyer/2023/carpediem/rent.jpg",
           imgAlt: "RENT ビラ",
           note: `<div style="margin-top:.5rem; font-size:.85em; text-align: center;">
 <h5>RENT</h5>
