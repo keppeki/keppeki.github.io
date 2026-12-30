@@ -26,6 +26,7 @@
         {
           intro: "劇団ケッペキ 2026年度新入生歓迎公演",
           title: "『海まで100年』",
+          link: "stages/100yearstothesea.html",
           author: "作｜ 笠木 泉　演出｜ 北畠 葵",
           date: "2026年4月25日（土）〜4月26日(日)",
           place: "THEATRE E9 KYOTO",
@@ -126,6 +127,7 @@
         {
           intro: "噺の砌公演",
           title: "『死神』",
+          link: "stages/shinigami/index.html",
           author: "脚色・演出｜濱名涼",
           date: "2024年11月22日（金）〜11月23日(土)",
           place: "京都大学吉田南4号館(4共)11教室",
@@ -144,6 +146,7 @@
         {
           intro: "気になる夏公演",
           title: "『フェイクスピア』",
+          link: "stages/fakespeare/index.html",
           author: "作｜野田秀樹　脚色・演出｜平川学",
           date: "2024年 9月27日(金) ～ 29日(日)",
           place: "京都大学学生集会所地下2階 舞踏・民舞共用ホール",
@@ -400,6 +403,13 @@
         noteEl.className = 'entry-note text-muted small';
         noteEl.innerHTML = e.note;
         infoCard.appendChild(noteEl);
+      }
+
+      // link がある公演だけ、公演ページへのボタンを表示
+      if (e.link) {
+        const linkEl = eclone.querySelector('.entry-link');
+        linkEl.href = e.link;
+        linkEl.hidden = false;
       }
 
       const img = eclone.querySelector('.entry-img');
