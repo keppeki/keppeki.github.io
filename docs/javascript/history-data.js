@@ -1,4 +1,7 @@
 // ...existing code...
+// 舞台写真を載せる公演には、次の1行を足す（載せない公演には書かない）
+//   photos: { dir: "../images/03.stage/2026/fuyu/", count: 8, credit: "撮影｜〇〇" },   ※ credit は省略可
+// dir には 01.jpg, 02.jpg …（長辺1600pxほど）と、サムネイル 01_s.jpg, 02_s.jpg …（長辺480pxほど）を置く
 (() => {
   const data = [
 
@@ -424,6 +427,25 @@
       const img = eclone.querySelector('.entry-img');
       if (e.img) img.src = e.img;
       img.alt = e.imgAlt || e.title || '';
+
+      // photos がある公演だけ、舞台写真の欄を足す
+      if (e.photos) {
+        const { dir, count, credit } = e.photos;
+        const t = document.createElement('div');
+        t.innerHTML = e.title || '';
+        t.querySelectorAll('rt').forEach(rt => rt.remove()); // ふりがなを除いた題名
+        const title = t.textContent;
+        const box = document.createElement('div');
+        box.className = 'col-12 entry-photos';
+        StagePhotos.mount(box, {
+          title, credit,
+          photos: Array.from({ length: count }, (_, i) => {
+            const n = String(i + 1).padStart(2, '0');
+            return { src: `${dir}${n}.jpg`, thumb: `${dir}${n}_s.jpg`, alt: `${title} 舞台写真 ${i + 1}` };
+          })
+        });
+        eclone.querySelector('.entry').appendChild(box);
+      }
       entriesEl.appendChild(eclone);
     });
 
