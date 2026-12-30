@@ -1,4 +1,4 @@
-// 舞台写真ビューア。StagePhotos.mount(置き場所, { title, credit, photos:[{ src, thumb, alt }] })
+// 舞台写真ビューア。StagePhotos.mount(置き場所, { title, credit, photos:[{ src, alt }] })
 // 公演データの書き方は history-data.js の先頭を参照
 const StagePhotos = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,15 +25,15 @@ const StagePhotos = (() => {
 
   let set, tiles, cur = -1, busy = false, closeLater = false;
 
-  // 表示中と前後1枚だけ、大きい画像に差し替える
+  // 写真とぼかし背景は、表示中と前後1枚だけ用意する
   const load = i => {
     const img = track.children[i]?.firstElementChild;
-    if (!img || img.dataset.full) return;
-    img.dataset.full = '1';
-    const full = new Image();
-    full.src = set.photos[i].src;
-    full.decode().then(() => { img.src = full.src; }).catch(() => { delete img.dataset.full; });
+    if (!img || img.src) return;
+    img.alt = set.photos[i].alt;
+    img.src = bg.children[i].src = set.photos[i].src;
   };
+  // 下のサムネイル列は全部の写真を使うので、開く演出が終わってから読む
+  const loadStrip = () => [...strip.children].forEach((b, n) => { b.firstElementChild.src = set.photos[n].src; });
 
   const show = i => {
     if (i === cur) return;
@@ -77,12 +77,12 @@ const StagePhotos = (() => {
     if (busy || dlg.open) return;
     busy = true; closeLater = false; set = data; tiles = tileEls; cur = -1;
     $('.sp-info b').textContent = data.title;
-    const img = p => make('img', '', { src: p.thumb, alt: '', draggable: false });
-    track.replaceChildren(...data.photos.map(p => { const s = make('div', 'sp-slide'); const m = img(p); m.alt = p.alt; s.append(m); return s; }));
+    const img = () => make('img', '', { alt: '', draggable: false });
+    track.replaceChildren(...data.photos.map(() => { const s = make('div', 'sp-slide'); s.append(img()); return s; }));
     bg.replaceChildren(...data.photos.map(img));
-    strip.replaceChildren(...data.photos.map((p, n) => {
+    strip.replaceChildren(...data.photos.map((_, n) => {
       const b = make('button', '', { type: 'button', onclick: () => go(n) });
-      b.setAttribute('aria-label', `${n + 1}枚目`); b.append(img(p)); return b;
+      b.setAttribute('aria-label', `${n + 1}枚目`); b.append(img()); return b;
     }));
     dlg.classList.remove('bare');
     dlg.showModal();
@@ -91,10 +91,16 @@ const StagePhotos = (() => {
     track.scrollTo({ left: i * track.clientWidth, behavior: 'instant' });
     show(i);
     const slide = track.children[i].firstElementChild;
-    await slide.decode().catch(() => {});
+    // 一覧でまだ読み込み中の写真なら、待たせずに開いて届きしだい表示する
+    const ready = tileEls[i].firstElementChild.naturalWidth > 0;
+    if (ready) await slide.decode().catch(() => {});
     dlg.classList.add('on');
-    const f = await fly(data.photos[i].thumb, frame(tileEls[i].getBoundingClientRect(), 0), frame(photoRect(slide), 0), 480);
-    f.remove(); busy = false;
+    if (ready && slide.naturalWidth) {
+      const f = await fly(slide.src, frame(tileEls[i].getBoundingClientRect(), 0), frame(photoRect(slide), 0), 480);
+      f.remove();
+    }
+    busy = false;
+    loadStrip();
     if (closeLater) close(); // 開く途中で「閉じる」が押されていた
   };
 
@@ -104,15 +110,15 @@ const StagePhotos = (() => {
     busy = true;
     const tile = tiles[Math.min(cur, tiles.length - 1)];
     const slide = track.children[cur].firstElementChild;
-    const from = photoRect(slide);
+    const from = slide.naturalWidth ? photoRect(slide) : null;
     dlg.classList.remove('on', 'drag');
     dlg.style.removeProperty('--fade');
     tile.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    const f = await fly(slide.src, frame(from, 0), frame(tile.getBoundingClientRect(), 0), 400);
+    const f = from && await fly(slide.src, frame(from, 0), frame(tile.getBoundingClientRect(), 0), 400);
     // 「+n」に隠れている写真は、最後のタイルへ溶け込ませる
-    if (cur >= tiles.length && !calm.matches) await f.animate([{ opacity: 1 }, { opacity: 0 }], 160).finished;
+    if (f && cur >= tiles.length && !calm.matches) await f.animate([{ opacity: 1 }, { opacity: 0 }], 160).finished;
     track.style.transform = '';
-    dlg.close(); f.remove();
+    dlg.close(); f?.remove();
     document.documentElement.style.overflow = '';
     tile.focus({ preventScroll: true });
     busy = false;
@@ -172,7 +178,7 @@ const StagePhotos = (() => {
     const tileEls = data.photos.slice(0, n).map((p, i) => {
       const b = make('button', 'sp-tile', { type: 'button', onclick: () => open(data, tileEls, i) });
       b.setAttribute('aria-label', `舞台写真 ${i + 1}枚目を開く`);
-      b.append(make('img', '', { src: p.thumb, alt: '' }));
+      b.append(make('img', '', { loading: 'lazy', decoding: 'async', alt: '', src: p.src }));
       if (rest && i === n - 1) b.append(make('span', 'sp-more glass', { textContent: `+${rest}` }));
       return b;
     });

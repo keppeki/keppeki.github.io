@@ -44,7 +44,7 @@
 .sp-bg{position:absolute;inset:0;background:#111;opacity:0;transition:opacity .4s;overflow:hidden}
 .sp.on .sp-bg{opacity:var(--fade,1)}
 .sp.drag .sp-bg{transition:none}
-/* 小さなサムネイルを引き伸ばしてぼかすだけなので軽い */
+/* 表示中の写真をぼかして敷く */
 .sp-bg img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(44px) saturate(1.5) brightness(.62);opacity:0;transition:opacity .7s}
 .sp-bg img.on{opacity:1}
 .sp-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}

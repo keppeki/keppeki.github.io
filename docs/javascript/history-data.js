@@ -1,7 +1,7 @@
 // ...existing code...
 // 舞台写真を載せる公演には、次の1行を足す（載せない公演には書かない）
 //   photos: { dir: "../images/03.stage/2026/fuyu/", count: 8, credit: "撮影｜〇〇" },   ※ credit は省略可
-// dir には 01.jpg, 02.jpg …（長辺1600pxほど）と、サムネイル 01_s.jpg, 02_s.jpg …（長辺480pxほど）を置く
+// dir には 01.jpg, 02.jpg … を置く（長辺1600pxほどに縮小。拡張子は必ず小文字の .jpg。.JPG や .jpeg だと公開後に表示されない）
 // ビラが横長・正方形の公演には shape: "landscape" / "square" を足す（縦長は不要）
 //   ビラはスクロールに合わせて読み込むので、先に枠の形を決めて表示のガタつきを防ぐ。書き忘れても表示は崩れない
 (() => {
@@ -452,7 +452,7 @@
           title, credit,
           photos: Array.from({ length: count }, (_, i) => {
             const n = String(i + 1).padStart(2, '0');
-            return { src: `${dir}${n}.jpg`, thumb: `${dir}${n}_s.jpg`, alt: `${title} 舞台写真 ${i + 1}` };
+            return { src: `${dir}${n}.jpg`, alt: `${title} 舞台写真 ${i + 1}` };
           })
         });
         eclone.querySelector('.entry').appendChild(box);
