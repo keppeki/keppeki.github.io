@@ -15,7 +15,8 @@
           date: "2026年12月11日（金）〜12月13日(日)",
           place: "京都大学吉田寮食堂",
           img: "../images/02.main_flyer/2026/fuyu/front.jpg",
-          imgAlt: "過去公演ビラ 2026 冬"
+          imgAlt: "過去公演ビラ 2026 冬",
+          photos: { dir: "../images/03.stage/_sample/", count: 9 } // 仮写真：公開前に外す
         },
         {
           intro: "時めぐりときめく夏公演",
@@ -43,7 +44,8 @@
           date: "2026年4月25日（土）〜4月26日(日)",
           place: "THEATRE E9 KYOTO",
           img: "../images/02.main_flyer/2026/sinkan/front.jpeg",
-          imgAlt: "過去公演ビラ 2025 卒公"
+          imgAlt: "過去公演ビラ 2025 卒公",
+          photos: { dir: "../images/03.stage/_sample/", count: 3 } // 仮写真：公開前に外す
         }
       ]
     },
