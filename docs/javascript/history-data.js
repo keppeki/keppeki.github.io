@@ -2,6 +2,8 @@
 // 舞台写真を載せる公演には、次の1行を足す（載せない公演には書かない）
 //   photos: { dir: "../images/03.stage/2026/fuyu/", count: 8, credit: "撮影｜〇〇" },   ※ credit は省略可
 // dir には 01.jpg, 02.jpg …（長辺1600pxほど）と、サムネイル 01_s.jpg, 02_s.jpg …（長辺480pxほど）を置く
+// ビラが横長・正方形の公演には shape: "landscape" / "square" を足す（縦長は不要）
+//   ビラはスクロールに合わせて読み込むので、先に枠の形を決めて表示のガタつきを防ぐ。書き忘れても表示は崩れない
 (() => {
   const data = [
 
@@ -34,6 +36,7 @@
           date: "2026年6月12日（金）〜6月14日(日)",
           place: "Social Kitchen 2階",
           img: "../images/02.main_flyer/2026/isyo_frill/front.PNG",
+          shape: "landscape",
           imgAlt: "過去公演ビラ 2026 衣装"
         },
         {
@@ -197,6 +200,7 @@
           date: "2024年 3月8日(金) ～ 10日(日)",
           place: "京都大学学生集会所地下2階　舞踏・民舞共用ホール",
           img: "../images/02.main_flyer/2023/graduation/radio.jfif",
+          shape: "landscape",
           imgAlt: "Stargazer Radio ビラ"
         },
         {
@@ -285,6 +289,7 @@
           date: "2023年3月10日（金）、11日（土）",
           place: "京都市東部文化会館 創造活動室",
           img: "../images/02.main_flyer/2022/graduate/yu.jpg",
+          shape: "landscape",
           imgAlt: "左京区吉田 ビラ"
         },
         {
@@ -341,6 +346,7 @@
           date: "2020年1月18日（土）～19日（日）",
           place: "人間座スタジオ",
           img: "../images/02.main_flyer/2019/bishoujo/soshiranu.jpg",
+          shape: "square",
           imgAlt: "素知らぬジーンズ ビラ"
         },
         {
@@ -359,6 +365,7 @@
           date: "2019年12月7日（土）～8日（日）",
           place: "人間座スタジオ",
           img: "../images/02.main_flyer/2019/12gatsu/daityusyou.jpg",
+          shape: "square",
           imgAlt: "３本足のオクトパス ビラ"
         },
         {
@@ -377,6 +384,7 @@
           date: "2019年9月21日（土）～23日（月）",
           place: "京都大学西部講堂",
           img: "../images/02.main_flyer/2019/summer/yureikari.jpg",
+          shape: "landscape",
           imgAlt: "更衣室にユーレイいる ビラ"
         },
         {
@@ -386,6 +394,7 @@
           date: "2019年4月19日（金）～23日（火）",
           place: "京都大学西部講堂",
           img: "../images/02.main_flyer/2019/sinkan/another.jpg",
+          shape: "landscape",
           imgAlt: "ANOTHER ビラ"
         }
       ]
@@ -427,6 +436,8 @@
       }
 
       const img = eclone.querySelector('.entry-img');
+      const ratio = { landscape: '297 / 210', square: '1 / 1' }[e.shape];
+      if (ratio) img.closest('.ratio').style.aspectRatio = ratio;
       if (e.img) img.src = e.img;
       img.alt = e.imgAlt || e.title || '';
 

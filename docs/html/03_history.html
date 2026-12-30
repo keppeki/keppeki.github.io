@@ -74,7 +74,7 @@
           <div class="col-12 col-lg-5 entry-flyer">
             <div class="soft-card overflow-hidden flyer-card">
               <div class="ratio" style="aspect-ratio: 210 / 297;">
-                <img class="img-fluid flyer-img entry-img" alt="">
+                <img class="img-fluid flyer-img entry-img" alt="" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
@@ -117,7 +117,7 @@
 
     function adjustAll(){
       document.querySelectorAll('.entry-img').forEach(img=>{
-        if(img.complete) adjustImg(img);
+        if(img.complete && img.naturalWidth) adjustImg(img);
         else img.addEventListener('load', ()=>adjustImg(img), {once:true});
       });
     }
