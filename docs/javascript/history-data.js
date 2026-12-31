@@ -17,7 +17,8 @@
           date: "2026年12月11日（金）〜12月13日(日)",
           place: "京都大学吉田寮食堂",
           img: "../images/02.main_flyer/2026/fuyu/front.jpg",
-          imgAlt: "過去公演ビラ 2026 冬"
+          imgAlt: "過去公演ビラ 2026 冬",
+          photos: { dir: "../images/03.stage/2026/fuyu/", count: 4, credit: "撮影｜濱名涼" }
         },
         {
           intro: "時めぐりときめく夏公演",
